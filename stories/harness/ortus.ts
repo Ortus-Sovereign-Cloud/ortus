@@ -100,6 +100,9 @@ async function startOnce(env: Record<string, string>): Promise<Installation> {
   const port = await freePort();
   const settings: Record<string, string> = {
     ORTUS_ROLES: "all",
+    // Every app on: tasks, approvals and records start off in an
+    // installation, and their stories still run.
+    ORTUS_APPS_OFF: "none",
     ORTUS_DATA_DIR: dataDir,
     ORTUS_WEB_IP: "127.0.0.1",
     ORTUS_WEB_PORT: String(port),
