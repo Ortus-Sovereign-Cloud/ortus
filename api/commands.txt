@@ -2,6 +2,7 @@ backup
 check-backup
 export-point
 hosted-create
+hosted-release
 migrate
 reference
 restore
