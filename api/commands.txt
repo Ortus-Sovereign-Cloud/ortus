@@ -3,7 +3,9 @@ check-backup
 export-point
 hosted-create
 hosted-plan
+hosted-points
 hosted-release
+hosted-restore
 hosted-unlimited
 migrate
 reference
