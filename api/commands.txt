@@ -1,10 +1,12 @@
 backup
 check-backup
 export-point
+hosted-create
 migrate
 reference
 restore
 rotate-keys
 serve
+serve-hosted
 setup-link
 version
