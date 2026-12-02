@@ -1,8 +1,8 @@
 # The exact commit of every part the Ortus programs are built from.
 # ci/fetch.sh checks each one out under .deps/ and builds its web client.
 # Change a pin only to a commit whose own CI is green.
-ortus-core = "f6b456064c4603dd04077b04dd812457052cf27c"
-ortus-mail = "b82150bb2b735ef892419bcd7d6204ba4beeb01c"
+ortus-core = "7c27dd2e7bdbfa1e88c32a6d0e0448eedf35cc21"
+ortus-mail = "d0c1d743ada740b39c3037cabf1a4c615d8ad04f"
 ortus-calendar = "7ce72643ba192ab9915bea1dcce42aa840f04519"
 ortus-drive = "e6a60a0f30220016fdd9f9b15000b2c3f96470d9"
 ortus-docs = "cccb5f15538afef9c4b55c8459ae51661ed75be5"
