@@ -17,3 +17,7 @@ ortus-chat = { workspace = true }
 ortus-calls = { workspace = true }
 ortus-tasks = { workspace = true }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[dev-dependencies]
+# The hosted isolation test calls the program's HTTP application directly.
+rust-web-server = "18.34"

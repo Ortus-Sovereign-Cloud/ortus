@@ -2741,6 +2741,7 @@ dependencies = [
  "ortus-drive",
  "ortus-mail",
  "ortus-tasks",
+ "rust-web-server",
  "tokio",
 ]
 
