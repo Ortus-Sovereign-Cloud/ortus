@@ -277,3 +277,18 @@ Done when every V1 step of S1 to S3 passes on web and both phones on a fresh ins
 | Privacy policy: notifications and offline copies, six languages (owner approved) | Done | ortus-core 1cabf27 | notices.spec.ts |
 | Review of 2026-11-23 (architecture, UI/UX, security): S1–S9, S10 in part, A1–A3, A4 in part, A5–A7, A9, U1–U3, U5, U7–U10 fixed; open: A4 streaming, A8, A10, U4, U6, rest of S10 | Done in part | program 6725003; see the review doc's "Fixes so far" | every part's CI and the stories |
 | Phones ring for calls (CallKit and PushKit on iPhone, a full-screen call on Android); writing offline (outbox with client ids); picture-in-picture and camera flip; Play Store screenshots | Done (ringing not yet on a real phone) | ortus-ios 7a76a95, ortus-android aa9da39, calls 84cb6c6, core 9e5f1ae | phone CI on program 6725003 |
+
+## Hosted Ortus (H0 to H7; goal 2026-12-01, design doc "Hosted Ortus: design and cost model")
+
+| Item | Status | Commits | Proof |
+| --- | --- | --- | --- |
+| H1 Tenancy: a SQLite file, files and key per workspace; the router by host name; per-workspace settings (no shared mail name, Matrix name or key); serve-hosted, hosted-create; idle close and wake for due work; at most ORTUS_HOSTED_MAX_OPEN open; in use while anyone holds it | Done | ortus-core 0b8b7d0..8c55bd2 | tests/hosted.rs, tests/hosted_serve.rs (the real program) |
+| H1 Shared listeners: SMTP, submission, IMAP (by recipient domain or sign-in), CalDAV and CardDAV, federation (by host), one media node in every open workspace | Done | ortus-mail 27432cc, f570be5, c72537e; ortus-calendar 7ce7264; ortus-chat d61bfbe; ortus-calls c7f67b7 | hosted_smtp.rs, submission.rs, imap.rs, hosted_dav.rs, hosted_federation.rs, hosted_node.rs |
+| H1 Isolation: every API operation refuses another workspace's session | Done | ortus 9a1bddf | programs/ortus/tests/hosted_isolation.rs (all operations) |
+| H2 Sign-up at app.<domain> (closed unless opened), proof of work, limits, the code, the new workspace and its owner, one-time link; the page in eight languages; leaving (one's account; an owner deletes the workspace, name kept reserved) | Done | ortus-core 5449652, 3760eed, 09e38f0, 9ae8494; ortus-mail 71a266f | hosted_signup.rs (Mailpit), leave.rs, web e2e hosted-signup.spec.ts (a real browser, WCAG) |
+| H3 Plans and limits (Free, Team, Unlimited): seats, storage, mail out per day, call people and minutes; the owner console | Done | ortus-core 53cda76..f1a9b87; ortus-mail 3c5d111, 79a5c28; ortus-drive e6a60a0; ortus-calls 6187073 | plans.rs, hosted_console.rs, each app's plan_limits.rs, e2e console |
+| H4 Billing through Stripe Managed Payments (Checkout, portal, webhooks, seats) | Built, tested with a fake Stripe; test mode waits for the owner's sandbox (OWNER-NEEDED) | ortus-core 63e1807, 4e3de73 | hosted_billing.rs |
+| H5 Mail: outside mail through a relay; three EU relays compared | Relay done; the choice is the owner's (OWNER-NEEDED) | ortus-mail b82150b | relay.rs |
+| H6 Website pricing (only when ORTUS_SITE_SIGNUP_URL is set); legal drafts | Pricing done; legal drafts for the owner's review | ortus-core d6e5953 | website.spec.ts |
+| H7 Load of many small tenants | Measured: 2.69 MB, 2 threads and 5 files per open workspace; p95 2.8 ms at 500 open | ortus ae4fced | programs/ortus/tests/hosted_load.rs |
+

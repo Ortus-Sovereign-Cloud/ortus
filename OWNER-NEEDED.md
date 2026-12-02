@@ -9,6 +9,10 @@ What only the owner can provide. The work around each item is built and tested w
 | 2026-11-20 | Native speakers to check the Polish, Ukrainian, German, French and Arabic text | Every screen | Translations written by the build agent |
 | 2026-11-21 | An Apple Developer account (team id, App Store Connect API key) and a Google Play developer account with an upload key | Signing the phone apps for the stores and TestFlight; push notifications (APNs, FCM) | CI builds unsigned apps and tests them in the simulator and emulator; no store builds, no push |
 | 2026-11-20 | A SIP trunk (a provider account and a phone number) for joining calls by phone | The "Phone dial-in" tile of the call board | Calls in the browser only; the tile is not shown |
+| 2026-12-02 | Hosted Ortus, Stripe sandbox (no money): in HiTop's Stripe account, a product "Ortus Team" (tax code SaaS business use) with prices under the lookup keys `ortus_team_yearly` (€60 a seat a year) and `ortus_team_monthly` (€6 a seat a month), a restricted key, and a webhook endpoint for `https://app.ortus.cc/api/v1/hosted/billing/stripe` | The whole sign-up, buy and cancel flow in test mode | A fake Stripe in tests |
+| 2026-12-02 | Hosted Ortus, the mail relay: choose and open one (Scaleway Transactional Email proposed, pay as you go; comparison in the design doc) | Mail from workspaces to the outside | Direct delivery; relay tested against a local server |
+| 2026-12-02 | Hosted Ortus, review the legal drafts (terms, privacy, DPA, subprocessors, refunds, imprint) and fill in the contact and postal address | Opening sign-up | Drafts only, not published |
+| 2026-12-02 | Hosted Ortus, the go-ahead to run hosted mode on the VM (a certificate for `*.ortus.cc`, the front at app.ortus.cc), then to open public sign-up and show prices | Launch | The demo stays one installation; sign-up and prices are off |
 
 ## Done
 
