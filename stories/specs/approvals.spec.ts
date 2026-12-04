@@ -124,10 +124,16 @@ story("Story 1 · Approvals and records", () => {
     await send.getByRole("button", { name: "Send", exact: true }).click();
     await expect(send).toBeHidden();
 
-    // Each in turn, from their Approvals.
-    const decide = async (page: Page, button: string) => {
+    // Each in turn, from their Approvals: the request waiting for them,
+    // then its full review (the document as sent, the route, signing).
+    const openReview = async (page: Page) => {
       await page.goto("/approvals");
-      await page.locator("ortus-approvals-home").getByRole("link", { name: /Flood response plan 2026/ }).click();
+      const home = page.locator("ortus-approvals-home");
+      await home.getByRole("button", { name: /Flood response plan 2026/ }).first().click();
+      await home.getByRole("link", { name: "Open the full review" }).click();
+    };
+    const decide = async (page: Page, button: string) => {
+      await openReview(page);
       const review = page.locator("ortus-docs-review");
       await expect(review.getByRole("article")).toContainText("Approved for use by all districts");
       await review.getByRole("region", { name: "Your turn" }).getByRole("button", { name: button, exact: true }).click();
@@ -141,8 +147,7 @@ story("Story 1 · Approvals and records", () => {
     };
     await expect((await decide(marek, "Sign")).getByRole("status")).toContainText("not your turn");
     await decide(olena, "Approve");
-    await katarzyna.goto("/approvals");
-    await katarzyna.locator("ortus-approvals-home").getByRole("link", { name: /Flood response plan 2026/ }).click();
+    await openReview(katarzyna);
     const review = katarzyna.locator("ortus-docs-review");
     await expect(review.getByRole("region", { name: "Route" })).toContainText("File and publish");
     await katarzyna.screenshot({ path: "test-results/s1.9-approvals.png" });
