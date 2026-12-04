@@ -725,6 +725,48 @@
         ]
       }
     },
+    "/api/v1/admin/organisation": {
+      "put": {
+        "description": "For owners.",
+        "operationId": "setOrganisationName",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Name the organisation, shown at the top of every screen: {name} (up to 80 letters; empty uses the address).",
+        "tags": [
+          "sign-in"
+        ]
+      }
+    },
     "/api/v1/admin/overview": {
       "get": {
         "description": "For administrators and owners.",
@@ -10783,7 +10825,7 @@
             "session": []
           }
         ],
-        "summary": "Search one's mail, files, events and people: ?q= (words, from:name, has:attachment, in:app), ?app=, ?limit=.",
+        "summary": "Search one's mail, chat, files, events and people: ?q= (words, from:name, has:attachment, in:app), ?app=, ?since= (ms), ?offset=, ?limit=; ?counts=1 adds counts per app, total and more (over 500).",
         "tags": [
           "search"
         ]
@@ -12038,6 +12080,48 @@
         "summary": "Ticks or renames a checklist item; empty text removes it.",
         "tags": [
           "tasks"
+        ]
+      }
+    },
+    "/api/v1/today": {
+      "get": {
+        "description": "For anyone signed in.",
+        "operationId": "getToday",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "What needs the signed-in person across apps (needs: kind, title, detail, at, due, path, count), what comes next (next: title, start, end, path, call, people, place) and what they had open lately (recent).",
+        "tags": [
+          "today"
         ]
       }
     }

@@ -298,10 +298,10 @@ Done when every V1 step of S1 to S3 passes on web and both phones on a fresh ins
 | Board or step | Status | Commits | Tests |
 | --- | --- | --- | --- |
 | NU0 Audit: every board mapped to its screen, gaps, sizes, decisions | Done (2026-12-04) |  | docs/next-ui/audit-*.md |
-| NU1 Shell: icon rail with tooltips, a glass top bar on every screen (workspace name, ⌘K button, bell, avatar menu with All apps, language, admin), glass and backdrop tokens | Planned |  | shell.spec.ts |
-| Main (Today): Needs you across apps, Next with Join, Picked up where you left off | Planned (L: needs-you and recents from each app, event call link, workspace name) |  | shell.spec.ts, each app's today.spec.ts |
-| Command (⌘K command bar): actions, Found across mail, chat, files, people, calendar | Planned (M; suggestions by rules, no model) |  | search.spec.ts |
-| Search results page with kinds, counts and dates | Planned (L: totals, facets, date filter, paging) |  | search.spec.ts |
+| NU1 Shell: icon rail with tooltips, a glass top bar on every screen (workspace name, ⌘K button, bell, language, avatar menu with All apps and admin), a floating glass bar on phones, glass tokens; the organisation's name (/site, PUT /admin/organisation) | Done (2026-12-04) | ortus-core f7013c9 | shell.spec.ts (top bar, rail, phone bar, RTL, 320 px), a11y.spec.ts, organisation.rs |
+| Main (Today): Needs you across apps, Next with Join, Picked up where you left off | Done (2026-12-04) except Join: events have no call yet (comes with the calendar tranche) | ortus-core 59b584b, e7773f4; mail b442f48; chat 28bb966; calendar 2390e63; drive 4c7ce09; tasks 7574e92; docs 301b5ea | core today.rs, e2e today.spec.ts (fixed clock, axe, Polish, phone); each app's tests/today.rs or today assertions |
+| Command (⌘K command bar): actions, Found across mail, chat, files, people, calendar | Done (2026-12-04): actions from what was found (a call or the room, a mail or a meeting with a person, a mail about the words), Found across every kind, Ctrl Enter to the Search page; no presence ("N online") until the owner decides | ortus-core dead7d9 | core search.spec.ts (axe, eight languages); stories drive.spec.ts |
+| Search results page with kinds, counts and dates | Done (2026-12-04): /search with a tab per kind and its count, When, From, Show all, a page at a time, a preview with Open (a sheet's table in the preview comes with the Drive tranche) | ortus-core dead7d9 (search API: since, offset, counts) | core search.rs tests, search.spec.ts (axe, phone) |
 | Notifications with inline answers and Mark all read | Planned (M–L: invite, share and comment notifications; answers) |  | notifications.spec.ts |
 | MailInbox: folders, list, reading pane | Planned (M; signed/encrypted mail is OWNER-NEEDED) |  | ortus-mail e2e |
 | MailCompose: Cc, rich text, attach from Drive | Planned (M) |  | ortus-mail e2e |

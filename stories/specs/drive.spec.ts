@@ -76,11 +76,14 @@ test("search finds mail, files and events together", async () => {
   await page.keyboard.press("Control+k");
   const search = page.getByRole("dialog", { name: "Search" });
   await search.getByRole("searchbox").fill("gauge");
-  await expect(search.getByRole("list", { name: "Messages" })).toContainText("Gauge report and updated shelter agreement", { timeout: 15_000 });
-  await expect(search.getByRole("list", { name: "Files" })).toContainText("gauge-report.txt");
-  await expect(search.getByRole("list", { name: "Events" })).toContainText("Gauge readings review");
+  // One list of what was found, each with its kind (Next UI command bar).
+  const found = search.getByRole("list", { name: "Found" });
+  await expect(found).toContainText("Gauge report and updated shelter agreement", { timeout: 15_000 });
+  await expect(found.getByRole("link", { name: /^Mail.*Gauge report/ })).toBeVisible();
+  await expect(found.getByRole("link", { name: /^File.*gauge-report\.txt/ })).toBeVisible();
+  await expect(found.getByRole("link", { name: /^Event.*Gauge readings review/ })).toBeVisible();
   await page.screenshot({ path: "test-results/search-across-apps.png" });
   // The file opens from the results.
-  await search.getByRole("list", { name: "Files" }).getByRole("link", { name: /gauge-report/ }).click();
+  await found.getByRole("link", { name: /gauge-report/ }).click();
   await expect(page.locator("ortus-drive-file").getByRole("heading", { level: 1 })).toHaveText("gauge-report.txt");
 });
