@@ -13,6 +13,11 @@ What only the owner can provide. The work around each item is built and tested w
 | 2026-12-02 | Hosted Ortus, the mail relay: choose and open one (Scaleway Transactional Email proposed, pay as you go; comparison in the design doc) | Mail from workspaces to the outside | Direct delivery; relay tested against a local server |
 | 2026-12-02 | Hosted Ortus, review the legal drafts (terms, privacy, DPA, subprocessors, refunds, imprint) and fill in the contact and postal address | Opening sign-up | Drafts only, not published |
 | 2026-12-02 | Hosted Ortus, the go-ahead to run hosted mode on the VM (a certificate for `*.ortus.cc`, the front at app.ortus.cc), then to open public sign-up and show prices | Launch | The demo stays one installation; sign-up and prices are off |
+| 2026-12-04 | Next UI: whether Ortus gets an assistant ("Ask Ortus" over mail, chat, files and calendar), and if so which model and where it runs (none, a self-hosted open model on the installation, an EU provider), and what it may read | An assistant screen and AI suggestions in the command bar | The command bar suggests from rules over the person's own data; no assistant |
+| 2026-12-04 | Next UI: guests (people outside the organisation in rooms, calls and shared folders without an account): whether, and how they get in (a link, an email code) | Guest badges and "let in" on the chat, call, people and share boards | Partner organisations' people only; no guest badges |
+| 2026-12-04 | Next UI: presence (online, away, in a call) shown to colleagues: whether, and who sees it | "5 people online" and status dots on the command bar, chat and people boards | No presence shown |
+| 2026-12-04 | Next UI: end-to-end encrypted calls (SFrame) and recording calls to Drive: which first (they conflict) | The call board's "End-to-end encrypted" badge and record button | Calls encrypted in transit; no recording |
+| 2026-12-04 | Next UI: signed or encrypted mail: S/MIME, OpenPGP, or neither | The compose and inbox boards' sign/encrypt and "signed" badges | Only the verified-sender (DMARC) mark |
 
 ## Done
 

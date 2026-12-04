@@ -293,3 +293,41 @@ Done when every V1 step of S1 to S3 passes on web and both phones on a fresh ins
 | H7 Load of many small tenants | Measured: 2.69 MB, 2 threads and 5 files per open workspace; p95 2.8 ms at 500 open | ortus ae4fced | programs/ortus/tests/hosted_load.rs |
 | H8 Security review of sign-up, billing, tenancy and abuse | Done (2026-12-04): 9 findings (2 high), all fixed with tests. High: the console name could be signed up for; one code sent in parallel made many workspaces. Also: seats by un-suspending, a failed webhook never retried, out-of-order events, a second subscription, delete without cancelling, the day cap filled by strangers (now counts workspaces made; /16, /48 and puzzle limits), limit counter races. No cross-workspace access or webhook forgery found. Open (low): 72 MB body limit on unauthenticated endpoints, suspension not re-checked on held workspaces and long mail sessions, opening workspaces by name (churn), serve-hosted starting with sign-up open before the console workspace exists | ortus-core 1529aaa | hosted_signup.rs (console name, parallel verify, day cap), hosted_billing.rs, plans.rs, e2e hosted-signup.spec.ts |
 
+## Next UI (goal 2026-12-04, canvas B6JWW3rkVMxcMYyVXSBkaz, audit in docs/next-ui/)
+
+| Board or step | Status | Commits | Tests |
+| --- | --- | --- | --- |
+| NU0 Audit: every board mapped to its screen, gaps, sizes, decisions | Done (2026-12-04) |  | docs/next-ui/audit-*.md |
+| NU1 Shell: icon rail with tooltips, a glass top bar on every screen (workspace name, ⌘K button, bell, avatar menu with All apps, language, admin), glass and backdrop tokens | Planned |  | shell.spec.ts |
+| Main (Today): Needs you across apps, Next with Join, Picked up where you left off | Planned (L: needs-you and recents from each app, event call link, workspace name) |  | shell.spec.ts, each app's today.spec.ts |
+| Command (⌘K command bar): actions, Found across mail, chat, files, people, calendar | Planned (M; suggestions by rules, no model) |  | search.spec.ts |
+| Search results page with kinds, counts and dates | Planned (L: totals, facets, date filter, paging) |  | search.spec.ts |
+| Notifications with inline answers and Mark all read | Planned (M–L: invite, share and comment notifications; answers) |  | notifications.spec.ts |
+| MailInbox: folders, list, reading pane | Planned (M; signed/encrypted mail is OWNER-NEEDED) |  | ortus-mail e2e |
+| MailCompose: Cc, rich text, attach from Drive | Planned (M) |  | ortus-mail e2e |
+| ChatRoom with a thread | Planned (M; guests and presence OWNER-NEEDED) |  | ortus-chat e2e |
+| ChatNewRoom: room or direct message | Planned (S–M) |  | ortus-chat e2e |
+| ChatVerify: verify a device with the standard Matrix emoji | Planned (M) |  | ortus-chat e2e |
+| CallLobby: camera and mic check | Planned (M) |  | ortus-calls e2e |
+| CallActive: in a call, screen shared | Planned (M; end-to-end calls and recording OWNER-NEEDED) |  | ortus-calls e2e |
+| Calendar day as a timeline | Planned (L: event kinds, call link, reminders) |  | ortus-calendar e2e |
+| CalendarWeek: seven days | Planned (S) |  | ortus-calendar e2e |
+| EventNew with free times | Planned (M) |  | ortus-calendar e2e |
+| Drive: folder tree, New menu, size column | Planned (M) |  | ortus-drive e2e |
+| ShareDialog: typeahead, roles in place, notify people | Planned (M: share notifications) |  | ortus-drive e2e |
+| DocEditor: comments, versions panel | Planned (S–M) |  | ortus-docs e2e |
+| People: directory and profile | Planned (L: job title, phone, city and time zone, projects) |  | ortus-calendar e2e |
+| Approvals: waiting for me, sent by me, decided; requests with steps | Planned (L) |  | ortus-docs/ortus-tasks e2e |
+| Tasks board with labels, comments and filters | Planned (L) |  | ortus-tasks e2e |
+| AdminUsers: people and groups, bulk actions | Planned (L: groups, per-person 2-step) |  | admin e2e |
+| AdminBilling: plan, seats, storage, invoices | Planned (L: invoice list, prices from the server) |  | hosted e2e |
+| Settings: your sign-in and devices | Planned (L as drawn) |  | settings, security e2e |
+| SignUp at app.ortus.cc | Planned (M) |  | hosted-signup.spec.ts |
+| SignIn with a passkey (QR from the app, an emailed link, find by email) | Planned (L) |  | sign-in.spec.ts |
+| FirstRun: the owner's checklist | Planned (L) |  | first-run e2e |
+| Phone: inbox (Needs you) | Planned (L) |  | ortus-ios, ortus-android UI tests |
+| PhoneChat: chat room | Planned (M–L) |  | phone UI tests |
+| PhoneCall: call | Planned (M) |  | phone UI tests |
+| PhoneCalendar: calendar day | Planned (L) |  | phone UI tests |
+| PhoneSearch: search | Planned (M) |  | phone UI tests |
+| NU-final: every board's screenshot, axe, eight languages, timing, demo and phone builds | Planned |  | all |
