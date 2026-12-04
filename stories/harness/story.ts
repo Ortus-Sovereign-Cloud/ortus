@@ -35,7 +35,71 @@ export function findStep(id: string): Step {
  * One installation for every step of a story file: fresh for each file,
  * even when one worker runs several files.
  */
-export const test = base.extend<{ ortus: Installation; ortusEnv: Record<string, string> }, { installations: Map<string, Promise<Installation>> }>({
+/** At most this many loads (GET) of one API address by one browser within
+ * LOOP_WINDOW ms; writes (typing saves as it goes) get WRITE_MAX. */
+const LOOP_MAX = 12;
+const WRITE_MAX = 40;
+const LOOP_WINDOW = 10_000;
+
+/**
+ * API addresses the pages asked for more than LOOP_MAX times within
+ * LOOP_WINDOW: a screen made again and again loads its data each time,
+ * and the person sees one that never settles (a document from Drive once
+ * reloaded 18 times in 10 s on the iPhone). Steps only look at the screen
+ * when they check; this looks at every request in between.
+ */
+export function loops(seen: Map<string, number[]>): string[] {
+  const found: string[] = [];
+  for (const [key, times] of seen) {
+    times.sort((a, b) => a - b);
+    let start = 0;
+    let most = 0;
+    times.forEach((t, end) => {
+      while (t - times[start]! >= LOOP_WINDOW) start++;
+      most = Math.max(most, end - start + 1);
+    });
+    if (most > (key.includes(" GET ") ? LOOP_MAX : WRITE_MAX)) found.push(`${key} was asked for ${most} times within ${LOOP_WINDOW / 1000} s`);
+  }
+  return found;
+}
+
+export const test = base.extend<{ ortus: Installation; ortusEnv: Record<string, string>; noLoops: void }, { installations: Map<string, Promise<Installation>> }>({
+  // Every page of the step, in the default context and in those it makes
+  // for other people: no API address in a loop (see loops()).
+  noLoops: [
+    async ({ browser, context }, use) => {
+      const seen = new Map<string, number[]>();
+      // Per browser (each person's own): three people opening the same
+      // screen are not one screen in a loop.
+      let browsers = 0;
+      const watch = (c: import("@playwright/test").BrowserContext) => {
+        const who = `browser ${++browsers}:`;
+        c.on("request", (r) => {
+          const u = new URL(r.url());
+          if (!u.pathname.startsWith("/api/")) return;
+          const key = `${who} ${r.method()} ${u.pathname}`;
+          const list = seen.get(key) ?? [];
+          list.push(Date.now());
+          seen.set(key, list);
+        });
+      };
+      watch(context);
+      const made = browser.newContext.bind(browser);
+      browser.newContext = async (...a: Parameters<typeof made>) => {
+        const c = await made(...a);
+        watch(c);
+        return c;
+      };
+      try {
+        await use();
+      } finally {
+        browser.newContext = made;
+      }
+      const found = loops(seen);
+      expect(found, "a screen loads its data in a loop").toEqual([]);
+    },
+    { auto: true },
+  ],
   // More settings for the story's installation: test.use({ ortusEnv: {...} }).
   ortusEnv: [{}, { option: true }],
   installations: [

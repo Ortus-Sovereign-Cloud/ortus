@@ -325,9 +325,9 @@ Done when every V1 step of S1 to S3 passes on web and both phones on a fresh ins
 | SignUp at app.ortus.cc | Done (2026-12-04): two columns with the plans, privacy notice, Send a new code | ortus-core af1519d | hosted-signup.spec.ts |
 | SignIn with a passkey (QR from the app, an emailed link, find by email) | Done (2026-12-04): titled with the organisation, two tiles (passkey incl. a phone nearby; password and code), Find your workspace (POST /hosted/find); e-mailed sign-in links OWNER-NEEDED | ortus-core bd2ed5f, af1519d | hosted_signup.rs, sign-in.spec.ts |
 | FirstRun: the owner's checklist | Done (2026-12-04): the owner's first steps on Today (passkey, people, mail domain, old mail, phone app), put away | ortus-core e9b134f; mail 679eb1d | first_run.rs, today.spec.ts |
-| Phone: inbox (Needs you) | iOS done (2026-12-04): Needs you / Everything, Join banner, floating tab bar with Calls; Android in progress | ortus-ios 4be07b5..baa597c | iOS UI tests (CI 47281389971) |
-| PhoneChat: chat room | iOS done (2026-12-04): people count, lock, dividers, own bubbles, Drive files and thumbnails, Attach; no read receipts | ortus-ios 20433c4 | iOS UI tests |
-| PhoneCall: call | iOS done (2026-12-04): timer, people, active speaker, strip, Flip kept; no screen sharing from phones | ortus-ios fef701c | iOS UI tests |
-| PhoneCalendar: calendar day | iOS done (2026-12-04): timeline with Now, kinds, week strip, Join, New event | ortus-ios 01b4c84 | iOS UI tests |
-| PhoneSearch: search | iOS done (2026-12-04): kind chips, groups, highlights, recent searches | ortus-ios 938044c | iOS UI tests |
+| Phone: inbox (Needs you) | Done (2026-12-04) on both phones: Needs you / Everything, Join banner, floating tab bar with Calls (Android: translucent, no blur library) | ortus-ios 4be07b5..baa597c; ortus-android 4298e0e..b7e2634 | iOS UI tests (CI 47281389971), Android UI tests (CI 47292765180) |
+| PhoneChat: chat room | Done (2026-12-04) on both phones: people count, lock, dividers, own bubbles, Drive files and thumbnails, Attach; no read receipts | ortus-ios 20433c4; ortus-android 5f7f1e0 | iOS and Android UI tests |
+| PhoneCall: call | Done (2026-12-04) on both phones: timer, people, active speaker, strip, Flip kept; no screen sharing from phones | ortus-ios fef701c; ortus-android 5f7f1e0 | iOS and Android UI tests |
+| PhoneCalendar: calendar day | Done (2026-12-04) on both phones: timeline with Now, kinds, week strip, Join, New event | ortus-ios 01b4c84; ortus-android 5f7f1e0 | iOS and Android UI tests |
+| PhoneSearch: search | Done (2026-12-04) on both phones: kind chips, groups, highlights, recent searches | ortus-ios 938044c; ortus-android 5f7f1e0 | iOS and Android UI tests |
 | NU-final: every board's screenshot, axe, eight languages, timing, demo and phone builds | Planned |  | all |
