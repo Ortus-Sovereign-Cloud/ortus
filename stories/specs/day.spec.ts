@@ -71,16 +71,25 @@ story("Story 1 · The day", () => {
     const outside = await olena.context().request;
     expect((await outside.post(new URL(hook.url).pathname, { data: { text: "Gauge at the bridge passed 4.2 m", alert: true } })).status()).toBe(200);
 
-    // Olena's morning: the catch-up card.
+    // Olena's morning: the catch-up card, on top of what needs her.
     await olena.goto("/mail");
     const inbox = olena.locator("ortus-mail-inbox");
+    const needs = inbox.getByRole("navigation", { name: "Folders" }).getByRole("button", { name: /^Needs you/ });
+    await expect(needs).toHaveText(/Needs you\s*3/, { timeout: 15_000 });
+    await needs.click();
+    await expect(olena).toHaveURL(/box=needs/);
+    await expect(inbox.getByRole("heading", { level: 1 })).toHaveText("Needs you");
     const card = inbox.getByRole("region", { name: "Catch up" });
     // Both came in the same minute: either order.
     await expect(card).toContainText(/2 need a reply \((Daniel, Anna|Anna, Daniel)\)/, { timeout: 15_000 });
     await expect(card).toContainText("1 invite for Thu");
     await expect(card).toContainText("One alert: Gauge at the bridge passed 4.2 m.");
-    await card.getByRole("button", { name: "Show the 3" }).click();
-    await expect(inbox.getByText("Hydrology briefing").first()).toBeVisible();
+    // The 3 are listed under it: the two mails and the invitation.
+    const items = inbox.locator(".item");
+    await expect(items).toHaveCount(3);
+    await expect(items.filter({ hasText: "Gauge report and updated shelter agreement" })).toHaveCount(1);
+    await expect(items.filter({ hasText: "Hydrology data for the briefing" })).toHaveCount(1);
+    await expect(items.filter({ hasText: "Hydrology briefing" }).first()).toBeVisible();
     await olena.screenshot({ path: "test-results/s1.2-catch-up.png" });
   });
 
@@ -105,14 +114,14 @@ story("Story 1 · The day", () => {
     expect((await marek.request.post(`/api/v1/drive/items/${doc.id}/shares`, { headers, data: { email: "olena@ministry.example", role: "edit" } })).status()).toBe(200);
     // Marek starts the channel's call; Olena joins it from the channel.
     await marek.goto(`/chat?room=${room}`);
-    await marek.locator("ortus-chat-main").getByRole("link", { name: "Call" }).click();
+    await marek.locator("ortus-chat-main").getByRole("link", { name: "Start call" }).click();
     const his = marek.locator("ortus-call");
-    await his.getByRole("button", { name: "Start a call" }).click();
+    await his.getByRole("button", { name: "Join now" }).click();
     await expect(his.getByRole("button", { name: "Leave" })).toBeVisible();
     await olena.goto(`/chat?room=${room}`);
     await olena.locator("ortus-chat-main").getByRole("link", { name: /Join the call \(1\)/ }).click({ timeout: 15_000 });
     const hers = olena.locator("ortus-call");
-    await hers.getByRole("button", { name: "Join the call" }).click();
+    await hers.getByRole("button", { name: "Join now" }).click();
     await expect(hers.getByText("2 people in the call")).toBeVisible({ timeout: 15_000 });
     await expect(his.getByRole("group", { name: "Olena Hrytsenko" }).locator("video")).toBeAttached({ timeout: 15_000 });
 
@@ -125,7 +134,9 @@ story("Story 1 · The day", () => {
     await olena.keyboard.type("District 4: 147 of 160 beds used, 92%.");
     await expect(his.locator("ortus-docs-editor").getByText("District 4: 147 of 160 beds used, 92%.")).toBeVisible({ timeout: 15_000 });
 
-    // A live note, and an action item for Jonas.
+    // A live note, and an action item for Jonas (both have Notes open).
+    await his.getByRole("button", { name: "Notes", exact: true }).click();
+    await hers.getByRole("button", { name: "Notes", exact: true }).click();
     await his.getByLabel("Add a note").fill("District 4 is at 92%, we need the school by tonight.");
     await his.getByLabel("Add a note").press("Enter");
     await expect(hers.getByText("District 4 is at 92%, we need the school by tonight.")).toBeVisible({ timeout: 15_000 });

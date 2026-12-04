@@ -54,17 +54,20 @@ story("Story 1 · Docs", () => {
     // He shares it in Drive: Ana may comment, Olena may edit.
     await editor.getByRole("button", { name: "Share", exact: true }).click();
     const share = marek.locator("ortus-drive-file").getByRole("dialog", { name: "Share “Flood response plan 2026”" });
-    for (const [who, role] of [["ana@ministry.example", "Can comment"], ["olena@ministry.example", "Can edit"]]) {
-      await share.getByLabel("Role").selectOption({ label: role! });
-      await share.getByLabel("Add people or email addresses").fill(who!);
+    const access = share.getByRole("list", { name: "People with access" });
+    for (const [who, name, role] of [["ana@ministry.example", "Ana Kovač", "comment"], ["olena@ministry.example", "Olena Hrytsenko", "edit"]]) {
+      await share.getByRole("combobox", { name: "Add people or groups" }).fill(who!);
       await share.getByRole("button", { name: "Add", exact: true }).click();
-      await expect(share.getByRole("list", { name: "Who has access" })).toContainText(role!);
+      // Each row has its role: new people may edit; Ana may only comment.
+      const row = access.getByRole("combobox", { name: `Access for ${name}` });
+      if ((await row.inputValue()) !== role) await row.selectOption(role!);
+      await expect(row).toHaveValue(role!);
     }
     await share.getByRole("button", { name: "Done" }).click();
 
     // The plan is in his Drive and opens from there.
     await marek.goto("/drive");
-    await marek.locator("ortus-drive-home").getByRole("table").getByRole("button", { name: "Flood response plan 2026" }).dblclick();
+    await marek.locator("ortus-drive-home").getByRole("table").getByRole("button", { name: "Flood response plan 2026", exact: true }).click();
     await expect(marek).toHaveURL(plan);
     await expect(editor.locator(".ProseMirror")).toContainText("sports hall");
 
@@ -74,7 +77,9 @@ story("Story 1 · Docs", () => {
     await expect(hers.locator(".ProseMirror")).toContainText("sports hall");
     await expect(hers.getByLabel("Mode")).toHaveValue("suggesting");
     await expect(hers.getByLabel("Mode").locator("option")).toHaveText(["Suggesting", "Viewing"]);
-    await expect(editor.getByLabel("Here now").locator("span")).toHaveCount(2);
+    const here = editor.getByRole("group", { name: "Here now" });
+    await expect(here.getByRole("img")).toHaveCount(2);
+    await expect(here.getByRole("img", { name: "Ana Kovač is suggesting" })).toBeVisible();
     await hers.locator(".ProseMirror p").first().click();
     await ana.keyboard.press("End");
     await ana.keyboard.type(" Buses leave from the central depot at 14:00.");
@@ -95,7 +100,8 @@ story("Story 1 · Docs", () => {
     await marek.goto(plan);
     const editor = marek.locator("ortus-docs-editor");
     await expect(editor.locator(".ProseMirror")).toContainText("central depot");
-    await editor.getByRole("button", { name: "Send for approval" }).click();
+    await editor.getByRole("toolbar").getByRole("button", { name: "More" }).click();
+    await editor.getByRole("menu", { name: "More" }).getByRole("menuitem", { name: "Send for approval" }).click();
     const send = editor.getByRole("dialog", { name: "Send for approval" });
     await send.getByLabel("Reviewer 1", { exact: true }).fill("olena@ministry.example");
     await send.getByLabel("What reviewer 1 does").fill("approve the plan");

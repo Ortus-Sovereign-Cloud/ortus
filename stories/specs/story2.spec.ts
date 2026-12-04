@@ -63,7 +63,7 @@ story("Story 2", () => {
     await expect(page).toHaveURL(/\/settings\/security$/);
     await page.getByRole("button", { name: "Make a recovery kit" }).click();
     await expect(page.getByText("Your new codes are below. They are shown only now.")).toBeVisible();
-    await page.getByLabel("Name", { exact: true }).fill("Work laptop");
+    await page.locator("ortus-security").getByLabel("Name", { exact: true }).fill("Work laptop");
     await page.getByRole("button", { name: "Add a passkey" }).click();
     await expect(page.getByText("The passkey is added.")).toBeVisible();
 

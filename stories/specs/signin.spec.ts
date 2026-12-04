@@ -26,7 +26,7 @@ async function authenticator(page: Page): Promise<void> {
 /** Adds a passkey on the security page and waits until it is there. */
 async function addPasskey(page: Page, name: string): Promise<void> {
   await page.goto("/settings/security");
-  await page.getByLabel("Name", { exact: true }).fill(name);
+  await page.locator("ortus-security").getByLabel("Name", { exact: true }).fill(name);
   await page.getByRole("button", { name: "Add a passkey" }).click();
   await expect(page.getByText("The passkey is added.")).toBeVisible();
 }

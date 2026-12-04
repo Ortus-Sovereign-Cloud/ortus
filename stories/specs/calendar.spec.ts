@@ -125,10 +125,13 @@ test("an invitation goes out through a real mail server and the answer comes bac
   const editor = week.getByRole("dialog", { name: "New event" });
   await editor.getByLabel("Title").fill("Shelter agreement review");
   await editor.getByLabel("Date").fill(day);
-  await editor.getByLabel("Starts").fill("14:00");
-  await editor.getByLabel("Ends").fill("14:30");
-  await editor.getByLabel("Attendees").fill("bob@outside.example");
-  await editor.getByRole("button", { name: "Save" }).click();
+  await editor.getByLabel("From").fill("14:00");
+  await editor.getByLabel("To").fill("14:30");
+  const people = editor.getByRole("combobox", { name: "People" });
+  await people.fill("bob@outside.example");
+  await people.press("Enter");
+  await expect(editor.locator(".chip")).toContainText("bob@outside.example");
+  await editor.getByRole("button", { name: "Save and invite" }).click();
   await expect(editor).toBeHidden();
 
   // Bob's server has the invitation, from Olena, signed.
@@ -214,5 +217,6 @@ test("a CalDAV app syncs both ways", async () => {
   expect(next).toContain("from-phone.ics");
   expect(next).not.toContain(hrefs[0]!);
   await page.goto(`/calendar?view=day&date=${Date.parse(`${day}T00:00:00Z`)}`);
-  await expect(page.locator("ortus-calendar-week").locator(".ev", { hasText: "Made on the phone" })).toBeVisible();
+  const dayList = page.locator("ortus-calendar-week").getByRole("list", { name: new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" }) });
+  await expect(dayList.getByRole("button", { name: "Made on the phone" })).toBeVisible();
 });

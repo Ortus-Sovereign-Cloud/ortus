@@ -35,11 +35,16 @@ story("Story 1 and 3 · Chat", () => {
     // Olena's channel for the flood, with the three in it.
     await olena.goto("/chat");
     const hers = olena.locator("ortus-chat-main");
-    await hers.getByRole("button", { name: "New channel" }).first().click();
-    const dialog = hers.getByRole("dialog", { name: "New channel" });
-    await dialog.getByLabel("Channel name").fill("flood-response-2026");
-    await dialog.getByLabel("Invite (addresses)").fill("marek@ministry.example, anna@ministry.example, jonas@ministry.example");
-    await dialog.getByRole("button", { name: "Create" }).click();
+    await hers.getByRole("button", { name: "New room or message" }).first().click();
+    const dialog = hers.getByRole("dialog", { name: "Start a conversation" });
+    await dialog.getByLabel("Name", { exact: true }).fill("flood-response-2026");
+    const invite = dialog.getByRole("combobox", { name: "Invite people" });
+    for (const address of ["marek@ministry.example", "anna@ministry.example", "jonas@ministry.example"]) {
+      await invite.fill(address);
+      await invite.press("Enter");
+    }
+    await expect(dialog.getByRole("button", { name: /^Remove / })).toHaveCount(3);
+    await dialog.getByRole("button", { name: "Create room" }).click();
     await expect(hers.getByRole("heading", { level: 1 })).toHaveText("# flood-response-2026");
     for (const who of ["Marek", "Anna", "Jonas"]) {
       const r = await people[who]!.request.get("/api/v1/chat/rooms", { headers });

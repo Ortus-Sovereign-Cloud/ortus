@@ -473,6 +473,130 @@
         "tags": [
           "people"
         ]
+      },
+      "post": {
+        "description": "For administrators and owners.",
+        "operationId": "makeGroup",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Make a group by hand: {name}.",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/admin/groups/:id": {
+      "delete": {
+        "description": "For administrators and owners.",
+        "operationId": "removeGroup",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Remove a group; its people stay.",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/admin/groups/:id/members": {
+      "post": {
+        "description": "For administrators and owners.",
+        "operationId": "changeGroupMembers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "People into and out of a group: {add: [user id], remove: [user id]}.",
+        "tags": [
+          "people"
+        ]
       }
     },
     "/api/v1/admin/holds": {
@@ -2634,7 +2758,7 @@
             "session": []
           }
         ],
-        "summary": "A new event: {calendar?, summary, start, end, allDay, location, description, attendees, repeat (none, daily, weekdays, weekly, monthly), focus, private}. Attendees are invited.",
+        "summary": "A new event: {calendar?, summary, start, end, allDay, location, description, attendees, repeat (none, daily, weekdays, weekly, monthly), kind (meeting, focus, deadline, room), call (true: its own room for a call), remind (minutes before), private}. Attendees are invited.",
         "tags": [
           "calendar"
         ]
@@ -4161,6 +4285,48 @@
           }
         ],
         "summary": "Adds a reaction, or takes it back: {key}.",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/api/v1/chat/people": {
+      "get": {
+        "description": "For anyone signed in.",
+        "operationId": "chatPeople",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Colleagues to invite whose name or address contains ?q= (at most 8).",
         "tags": [
           "chat"
         ]
@@ -5872,6 +6038,90 @@
         ]
       }
     },
+    "/api/v1/docs/reviews/:review/questions": {
+      "post": {
+        "description": "For anyone signed in.",
+        "operationId": "docsAskAboutReview",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Someone in the route asks the person who sent it: {text}; a comment thread for them, and they are told.",
+        "tags": [
+          "docs"
+        ]
+      }
+    },
+    "/api/v1/docs/reviews/decided": {
+      "get": {
+        "description": "For anyone signed in.",
+        "operationId": "docsDecidedReviews",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Routes one has decided in, newest first.",
+        "tags": [
+          "docs"
+        ]
+      }
+    },
     "/api/v1/docs/reviews/mine": {
       "get": {
         "description": "For anyone signed in.",
@@ -5909,6 +6159,48 @@
           }
         ],
         "summary": "Reviews where it is one's turn.",
+        "tags": [
+          "docs"
+        ]
+      }
+    },
+    "/api/v1/docs/reviews/sent": {
+      "get": {
+        "description": "For anyone signed in.",
+        "operationId": "docsSentReviews",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Routes one sent, newest first (with a request's facts).",
         "tags": [
           "docs"
         ]
@@ -6406,7 +6698,7 @@
             "session": []
           }
         ],
-        "summary": "Share with {email} (a colleague, or someone outside who gets a view link) or {group}, as {role}: view, comment or edit. The label policy decides; a warning needs {reason}.",
+        "summary": "Share with {email} (a colleague, or someone outside who gets a view link) or {group}, as {role}: view, comment or edit; sharing again changes the role. A colleague is told in their notifications unless {notify} is false. The label policy decides; a warning needs {reason}.",
         "tags": [
           "drive"
         ]
@@ -8242,6 +8534,48 @@
         ]
       }
     },
+    "/api/v1/mail/needs-you": {
+      "get": {
+        "description": "For anyone signed in.",
+        "operationId": "mailNeedsYou",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The ids of the mail in \"Needs you\" (from people to one, not read and not answered, and invitations waiting for an answer), newest first, and the installation's own mail domains.",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
     "/api/v1/mail/people": {
       "get": {
         "description": "For anyone signed in.",
@@ -8753,6 +9087,90 @@
         ]
       }
     },
+    "/api/v1/me/first-steps": {
+      "get": {
+        "description": "For owners.",
+        "operationId": "getFirstSteps",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The owner's first steps on Today: passkey, people, mail domain and old mail (with mail on), the phone app; each done or not, and whether they were put away.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/me/first-steps/dismiss": {
+      "post": {
+        "description": "For owners.",
+        "operationId": "dismissFirstSteps",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The owner puts the first steps away.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/me/passkeys": {
       "post": {
         "description": "For anyone signed in.",
@@ -9251,13 +9669,53 @@
             "session": []
           }
         ],
-        "summary": "Change any of {language, text_size, motion}.",
+        "summary": "Change any of {language, text_size, motion, time_zone}.",
         "tags": [
           "me"
         ]
       }
     },
     "/api/v1/me/profile": {
+      "get": {
+        "description": "For anyone signed in.",
+        "operationId": "getMyProfile",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "One's name and what colleagues see beside it: {name, title, phone, place, time_zone}.",
+        "tags": [
+          "me"
+        ]
+      },
       "put": {
         "description": "For anyone signed in.",
         "operationId": "setMyProfile",
@@ -9293,7 +9751,7 @@
             "session": []
           }
         ],
-        "summary": "Change one's name: {name}.",
+        "summary": "Change any of {name, title, phone, place} (empty clears).",
         "tags": [
           "me"
         ]
@@ -9873,7 +10331,7 @@
             "session": []
           }
         ],
-        "summary": "One's notifications, newest first, with unread counts by kind (mention, approval, alert, update) and quiet hours.",
+        "summary": "One's notifications, newest first, with unread counts by kind (mention, approval, alert, update) and quiet hours; in a focus block what came in it waits (held: from, to, apps), ?held=1 shows it.",
         "tags": [
           "notifications"
         ]
@@ -10207,7 +10665,7 @@
             "session": []
           }
         ],
-        "summary": "Colleagues, by ?q= (name or address) and ?group=.",
+        "summary": "Colleagues with their job title, phone, place and time zone, by ?q= (name, address, job title or place) and ?group=.",
         "tags": [
           "people"
         ]
@@ -11789,7 +12247,7 @@
             "session": []
           }
         ],
-        "summary": "A project: its members and its tasks with their checklist counts.",
+        "summary": "A project: its members, its labels and its tasks with their checklist counts, labels, comment counts and who finished them.",
         "tags": [
           "tasks"
         ]
@@ -11871,7 +12329,7 @@
             "session": []
           }
         ],
-        "summary": "A new task: {project, title, notes, assignee (address), dueAt, state, checklist, source}.",
+        "summary": "A new task: {project, title, notes, assignee (address), dueAt, state, checklist, source, labels: [name or {name, colour}]}.",
         "tags": [
           "tasks"
         ]
@@ -11993,7 +12451,7 @@
             "session": []
           }
         ],
-        "summary": "Changes a task; {state, before} moves it on the board.",
+        "summary": "Changes a task; {state, before} moves it on the board; labels replaces its labels.",
         "tags": [
           "tasks"
         ]
@@ -12078,6 +12536,88 @@
           }
         ],
         "summary": "Ticks or renames a checklist item; empty text removes it.",
+        "tags": [
+          "tasks"
+        ]
+      }
+    },
+    "/api/v1/tasks/tasks/:task/comments": {
+      "get": {
+        "description": "For anyone signed in.",
+        "operationId": "tasksComments",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "A task's comments, oldest first.",
+        "tags": [
+          "tasks"
+        ]
+      },
+      "post": {
+        "description": "For anyone signed in.",
+        "operationId": "tasksCommentAdd",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Any error, in the common error format."
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Adds a comment to a task: {text}.",
         "tags": [
           "tasks"
         ]

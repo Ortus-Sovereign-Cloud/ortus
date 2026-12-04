@@ -302,29 +302,29 @@ Done when every V1 step of S1 to S3 passes on web and both phones on a fresh ins
 | Main (Today): Needs you across apps, Next with Join, Picked up where you left off | Done (2026-12-04) except Join: events have no call yet (comes with the calendar tranche) | ortus-core 59b584b, e7773f4; mail b442f48; chat 28bb966; calendar 2390e63; drive 4c7ce09; tasks 7574e92; docs 301b5ea | core today.rs, e2e today.spec.ts (fixed clock, axe, Polish, phone); each app's tests/today.rs or today assertions |
 | Command (⌘K command bar): actions, Found across mail, chat, files, people, calendar | Done (2026-12-04): actions from what was found (a call or the room, a mail or a meeting with a person, a mail about the words), Found across every kind, Ctrl Enter to the Search page; no presence ("N online") until the owner decides | ortus-core dead7d9 | core search.spec.ts (axe, eight languages); stories drive.spec.ts |
 | Search results page with kinds, counts and dates | Done (2026-12-04): /search with a tab per kind and its count, When, From, Show all, a page at a time, a preview with Open (a sheet's table in the preview comes with the Drive tranche) | ortus-core dead7d9 (search API: since, offset, counts) | core search.rs tests, search.spec.ts (axe, phone) |
-| Notifications with inline answers and Mark all read | Planned (M–L: invite, share and comment notifications; answers) |  | notifications.spec.ts |
-| MailInbox: folders, list, reading pane | Planned (M; signed/encrypted mail is OWNER-NEEDED) |  | ortus-mail e2e |
-| MailCompose: Cc, rich text, attach from Drive | Planned (M) |  | ortus-mail e2e |
-| ChatRoom with a thread | Planned (M; guests and presence OWNER-NEEDED) |  | ortus-chat e2e |
-| ChatNewRoom: room or direct message | Planned (S–M) |  | ortus-chat e2e |
-| ChatVerify: verify a device with the standard Matrix emoji | Planned (M) |  | ortus-chat e2e |
-| CallLobby: camera and mic check | Planned (M) |  | ortus-calls e2e |
-| CallActive: in a call, screen shared | Planned (M; end-to-end calls and recording OWNER-NEEDED) |  | ortus-calls e2e |
-| Calendar day as a timeline | Planned (L: event kinds, call link, reminders) |  | ortus-calendar e2e |
-| CalendarWeek: seven days | Planned (S) |  | ortus-calendar e2e |
-| EventNew with free times | Planned (M) |  | ortus-calendar e2e |
-| Drive: folder tree, New menu, size column | Planned (M) |  | ortus-drive e2e |
-| ShareDialog: typeahead, roles in place, notify people | Planned (M: share notifications) |  | ortus-drive e2e |
-| DocEditor: comments, versions panel | Planned (S–M) |  | ortus-docs e2e |
-| People: directory and profile | Planned (L: job title, phone, city and time zone, projects) |  | ortus-calendar e2e |
-| Approvals: waiting for me, sent by me, decided; requests with steps | Planned (L) |  | ortus-docs/ortus-tasks e2e |
-| Tasks board with labels, comments and filters | Planned (L) |  | ortus-tasks e2e |
-| AdminUsers: people and groups, bulk actions | Planned (L: groups, per-person 2-step) |  | admin e2e |
-| AdminBilling: plan, seats, storage, invoices | Planned (L: invoice list, prices from the server) |  | hosted e2e |
-| Settings: your sign-in and devices | Planned (L as drawn) |  | settings, security e2e |
-| SignUp at app.ortus.cc | Planned (M) |  | hosted-signup.spec.ts |
-| SignIn with a passkey (QR from the app, an emailed link, find by email) | Planned (L) |  | sign-in.spec.ts |
-| FirstRun: the owner's checklist | Planned (L) |  | first-run e2e |
+| Notifications with inline answers and Mark all read | Done (2026-12-04), with the "held during your focus block" banner (core eef38e7, calendar 1565e8f): Today and Earlier, who in bold, Accept/Maybe/Decline answering the event, Open for approvals, Mark all read; invitations, shares and comment replies now notify | ortus-core f3527bf; calendar 0074769; drive 05dcb08; docs 207cd37 | core notifications.spec.ts; calendar schedule.rs, drive share.rs, docs docs.rs |
+| MailInbox: folders, list, reading pane | Done (2026-12-04): Needs you folder (GET /mail/needs-you), More folders, Filter menu, Done/Snooze/More, Outside badge, file cards, one-line reply, agenda in the empty reader; no "due"/amount chips or sender company (no data); signed/encrypted mail OWNER-NEEDED | ortus-mail ffc79fb | mail needs.rs, inbox.spec.ts, phone, a11y |
+| MailCompose: Cc, rich text, attach from Drive | Done (2026-12-04): a dialog over the inbox (deep links kept), To/Cc/Bcc chips, bold/italic/list/link, Drive files as view links, send later at a chosen time; Sign/Encrypt OWNER-NEEDED | ortus-mail ffc79fb | compose.spec.ts, phone, a11y |
+| ChatRoom with a thread | Done (2026-12-04): header with topic, people and Start call, Room details panel, emoji reaction pills, images inline from Drive thumbnails, Attach into Drive, thread aside; guests and presence OWNER-NEEDED; read receipts not built (no data) | ortus-chat 64a28f0 | chat.spec.ts, phone, a11y |
+| ChatNewRoom: room or direct message | Done (2026-12-04): one dialog with tabs, who can join, people chips (GET /chat/people), end-to-end only when allowed | ortus-chat 64a28f0 | chat.spec.ts |
+| ChatVerify: verify a device with the standard Matrix emoji | Done (2026-12-04): seven numbered Matrix emoji with names, both devices with when added; no place (no location lookup) | ortus-chat 64a28f0 | verify.spec.ts, unit/sas.test.ts |
+| CallLobby: camera and mic check | Done (2026-12-04): preview, mic level, camera/mic/speaker choices kept per browser, who is in, the event's title and time, Join now / without camera; guest link and blur OWNER-NEEDED | ortus-calls 33afe88 | lobby.spec.ts, phone, a11y |
+| CallActive: in a call, screen shared | Done (2026-12-04): timer, stage and strip, glass controls, Chat (the room's chat), People, Notes panels; end-to-end calls and recording OWNER-NEEDED | ortus-calls 33afe88 | in-call.spec.ts, call.spec.ts, a11y |
+| Calendar day as a timeline | Done (2026-12-04): agenda timeline by kind, free gaps, Now, Join, tasks due and reviews waiting, This week load, legend; kinds, an event's call room, reminders and focus holding on the server | ortus-calendar 1565e8f, 0ee70fb; chat 2d99670; core eef38e7 | calendar kinds.rs, calendar-next.spec.ts, phone, a11y |
+| CalendarWeek: seven days | Done (2026-12-04): seven days, kind colours, load bar; shared team and leave calendars OWNER-NEEDED | ortus-calendar 0ee70fb | calendar-next.spec.ts |
+| EventNew with free times | Done (2026-12-04): kinds, people chips with Outside, find a time across days, Add a call, Remind, More (repeat, private, all-day, calendar) | ortus-calendar 0ee70fb | calendar-next.spec.ts, calendar.spec.ts |
+| Drive: folder tree, New menu, size column | Done (2026-12-04): folder tree, New (folder, document), Upload, Share folder, Size with folder counts (server), access chips, info button for details, drop zone; grid, details and suggestions kept; "Sheet" and guest edit not built | ortus-drive 9b813e1 | drive.spec.ts, share.rs, phone, a11y |
+| ShareDialog: typeahead, roles in place, notify people | Done (2026-12-04): people and group suggestions, role per row, link switch with expiry and password, "Opened N times", Notify people (notify:false), Advanced (label, comment role, block downloads); no per-open activity log | ortus-drive 05dcb08, 9b813e1 | drive.spec.ts, share.rs |
+| DocEditor: comments, versions panel | Done (2026-12-04): breadcrumb, Saved pill, who is here by mode, toolbar with lists, More, Version history panel (view; no restore route), folded comment threads | ortus-docs 6104d4a | doc-editor-next.spec.ts, editor.spec.ts, a11y |
+| People: directory and profile | Done (2026-12-04): list and profile, job title, place, local time, Message/Call/Schedule, Rooms you share, Files shared with you, filter; presence, guests and projects OWNER-NEEDED / not built | ortus-core e9b134f; ortus-calendar edb8609 | people_api.rs, people.spec.ts, phone, a11y |
+| Approvals: waiting for me, sent by me, decided; requests with steps | Done (2026-12-04): requests on review routes with facts (server), tabs, list and detail, Approve / Decline / Ask a question, signing kept, New request; no non-person steps | ortus-docs c69cb3e; ortus-tasks 0ba32ad | docs.rs, approvals.spec.ts |
+| Tasks board with labels, comments and filters | Done (2026-12-04): labels, comments, done by, filters, Review, keyboard pick-up/move/drop, folded Done | ortus-tasks f2f9ac6 | tasks.rs, board.spec.ts, phone.spec.ts, a11y |
+| AdminUsers: people and groups, bulk actions | Done (2026-12-04): selection and bulk bar, 2-step and Seat columns, Groups panel (groups made by hand) | ortus-core e9b134f, af1519d | groups.rs, admin-users.spec.ts |
+| AdminBilling: plan, seats, storage, invoices | Done (2026-12-04): prices and invoices from Stripe, steppers | ortus-core bd2ed5f, af1519d | hosted_billing.rs, admin-billing.spec.ts |
+| Settings: your sign-in and devices | Done (2026-12-04): one page with sections, profile fields and time zone, devices by browser and system (no city), notifications; no e-mail digest | ortus-core e9b134f, af1519d | personal.rs, settings.spec.ts |
+| SignUp at app.ortus.cc | Done (2026-12-04): two columns with the plans, privacy notice, Send a new code | ortus-core af1519d | hosted-signup.spec.ts |
+| SignIn with a passkey (QR from the app, an emailed link, find by email) | Done (2026-12-04): titled with the organisation, two tiles (passkey incl. a phone nearby; password and code), Find your workspace (POST /hosted/find); e-mailed sign-in links OWNER-NEEDED | ortus-core bd2ed5f, af1519d | hosted_signup.rs, sign-in.spec.ts |
+| FirstRun: the owner's checklist | Done (2026-12-04): the owner's first steps on Today (passkey, people, mail domain, old mail, phone app), put away | ortus-core e9b134f; mail 679eb1d | first_run.rs, today.spec.ts |
 | Phone: inbox (Needs you) | Planned (L) |  | ortus-ios, ortus-android UI tests |
 | PhoneChat: chat room | Planned (M–L) |  | phone UI tests |
 | PhoneCall: call | Planned (M) |  | phone UI tests |

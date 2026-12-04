@@ -105,7 +105,8 @@ story("Story 1 · Approvals and records", () => {
     const channel = await marek.request.post("/api/v1/chat/rooms", { headers, data: { kind: "channel", name: "flood-response" } });
     expect(channel.ok(), await channel.text()).toBeTruthy();
     const editor = marek.locator("ortus-docs-editor");
-    await editor.getByRole("button", { name: "Send for approval" }).click();
+    await editor.getByRole("toolbar").getByRole("button", { name: "More" }).click();
+    await editor.getByRole("menu", { name: "More" }).getByRole("menuitem", { name: "Send for approval" }).click();
     const send = editor.getByRole("dialog", { name: "Send for approval" });
     const route: [string, string, string][] = [
       ["marek@ministry.example", "Author signs", "sign"],
@@ -198,11 +199,16 @@ story("Story 1 · Approvals and records", () => {
     ]) {
       await write(olena, title, text);
       const editor = olena.locator("ortus-docs-editor");
-      await editor.getByRole("button", { name: "Publish as must-read" }).click();
+      await editor.getByRole("toolbar").getByRole("button", { name: "More" }).click();
+      await editor.getByRole("menu", { name: "More" }).getByRole("menuitem", { name: "Publish as must-read" }).click();
       const dialog = editor.getByRole("dialog", { name: "Publish as must-read" });
       await dialog.getByLabel("A line above the title").fill("Handbook · owner: Data protection officer");
       await dialog.getByRole("button", { name: "Publish", exact: true }).click();
-      await expect(editor.getByRole("button", { name: "Published as must-read" })).toBeDisabled();
+      await expect(dialog).toBeHidden();
+      // More now says it is published, and cannot publish it again.
+      await editor.getByRole("toolbar").getByRole("button", { name: "More" }).click();
+      await expect(editor.getByRole("menu", { name: "More" }).getByRole("menuitem", { name: "Published as must-read" })).toBeDisabled();
+      await olena.keyboard.press("Escape");
     }
     // Iryna starts today: her welcome page sends her to them.
     const iryna = await colleague(browser, ortus.url, "Iryna Savchenko", "iryna@ministry.example");

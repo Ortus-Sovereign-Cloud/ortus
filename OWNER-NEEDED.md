@@ -18,6 +18,9 @@ What only the owner can provide. The work around each item is built and tested w
 | 2026-12-04 | Next UI: presence (online, away, in a call) shown to colleagues: whether, and who sees it | "5 people online" and status dots on the command bar, chat and people boards | No presence shown |
 | 2026-12-04 | Next UI: end-to-end encrypted calls (SFrame) and recording calls to Drive: which first (they conflict) | The call board's "End-to-end encrypted" badge and record button | Calls encrypted in transit; no recording |
 | 2026-12-04 | Next UI: signed or encrypted mail: S/MIME, OpenPGP, or neither | The compose and inbox boards' sign/encrypt and "signed" badges | Only the verified-sender (DMARC) mark |
+| 2026-12-04 | Next UI: background blur in calls needs a segmentation model bundled with the app (MediaPipe selfie segmentation is Apache-2.0, about 250 KB, runs in the browser): yes or no | The call lobby's "Blur my background" | No blur option shown |
+| 2026-12-04 | Next UI: shared team or project calendars and an organisation-wide leave calendar (the week board shows them): whether, and who may add to them | Calendar week board | Each person's own calendars only |
+| 2026-12-04 | Next UI: "Email me a sign-in link" on the sign-in board: allow one-time sign-in links by mail (weaker than passkeys; a policy switch, off by default?) | Sign-in board | Passkey, password with code, recovery code |
 
 ## Done
 

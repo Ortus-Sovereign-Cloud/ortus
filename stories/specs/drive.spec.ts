@@ -2,8 +2,8 @@
 // the run asks for (one machine: SQLite and a directory; cluster:
 // PostgreSQL and S3):
 //
-//  - a file shared by label rules: INTERNAL refuses a link, PUBLIC allows
-//    it, and someone without an account opens it with its password;
+//  - a file shared by label rules: INTERNAL refuses a link, PUBLIC (the
+//    label under Advanced) allows it, and someone without an account opens it with its password;
 //  - search finds mail, files and events together (Ctrl K).
 import { expect, test, type Page } from "@playwright/test";
 import { deliver } from "../harness/smtp.ts";
@@ -34,17 +34,20 @@ test("a file is shared by label rules", async ({ browser }) => {
   await page.goto("/drive");
   const home = page.locator("ortus-drive-home");
   await home.locator("input.files").setInputFiles([{ name: "shelter-agreement.txt", mimeType: "text/plain", buffer: Buffer.from("Clause 4: the school on Park Street is the second site.") }]);
-  await home.getByRole("table").getByRole("button", { name: "shelter-agreement.txt" }).dblclick();
+  await home.getByRole("table").getByRole("button", { name: "shelter-agreement.txt", exact: true }).click();
   const file = page.locator("ortus-drive-file");
   await file.getByRole("button", { name: "Share", exact: true }).click();
   const share = file.getByRole("dialog", { name: "Share “shelter-agreement.txt”" });
-  // INTERNAL, the default, refuses links.
-  await share.getByRole("button", { name: "Make a link" }).click();
+  // INTERNAL, the default, refuses links: the link switch stays off.
+  const link = share.getByRole("switch", { name: "Anyone with the link" });
+  await link.click();
   await expect(share.getByRole("alert")).toContainText("cannot be shared this way");
-  // PUBLIC allows one.
+  await expect(link).not.toBeChecked();
+  // PUBLIC (the label, under Advanced) allows one.
+  await share.getByText("Advanced", { exact: true }).click();
   await share.getByLabel("Label").selectOption("public");
-  await share.getByRole("button", { name: "Make a link" }).click();
-  await expect(share.getByText("Anyone with the link")).toBeVisible();
+  await link.click();
+  await expect(link).toBeChecked();
   await share.getByLabel("Password").fill("river-gauge-42");
   await share.getByLabel("Password").press("Tab");
   await expect(share.getByLabel("Password")).toHaveAttribute("placeholder", "On");
