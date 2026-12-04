@@ -55,12 +55,16 @@ async function phoneGreen(repo) {
     phoneCi.set(
       repo,
       (async () => {
-        const answer = await fetch(`https://api.github.com/repos/Ortus-Sovereign-Cloud/${repo}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=1`, { headers });
+        // The newest run, whatever its state: GitHub leaves a run that was
+        // run again (a second attempt) out of ?status=completed, and the
+        // older run it then names was against another program.
+        const answer = await fetch(`https://api.github.com/repos/Ortus-Sovereign-Cloud/${repo}/actions/workflows/ci.yml/runs?branch=main&per_page=1`, { headers });
         // A refusal (the anonymous rate limit) is not a red CI: say which.
         if (!answer.ok) return `${repo}: GitHub did not answer (${answer.status})`;
         const runs = await answer.json();
         const run = runs.workflow_runs?.[0];
-        if (run?.conclusion !== "success") return `${repo}: CI not green on main`;
+        if (run?.status !== "completed") return `${repo}: CI still running on main (${run?.head_sha?.slice(0, 7)})`;
+        if (run.conclusion !== "success") return `${repo}: CI not green on main`;
         const pinned = (await raw(repo, run.head_sha, "pins.toml")).match(/^ortus = "([0-9a-f]{40})"$/m)?.[1];
         if (!pinned) return `${repo}: no program pin at ${run.head_sha}`;
         if (parts(await raw("ortus", pinned, "pins.toml")) !== parts(ours)) return `${repo}: tested against ortus ${pinned.slice(0, 7)}, whose parts differ from these`;
