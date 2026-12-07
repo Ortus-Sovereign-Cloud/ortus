@@ -355,7 +355,7 @@ Ortus is MIT OR Apache-2.0. These are the 542 parts others wrote that the progra
 | crate | serde-value | 0.7.0 | MIT |
 | crate | serde_core | 1.0.229 | MIT OR Apache-2.0 |
 | crate | serde_derive | 1.0.229 | MIT OR Apache-2.0 |
-| crate | serde_json | 1.0.154 | MIT OR Apache-2.0 |
+| crate | serde_json | 1.0.157 | MIT OR Apache-2.0 |
 | crate | serde_spanned | 1.1.3 | MIT OR Apache-2.0 |
 | crate | serde_urlencoded | 0.7.1 | MIT/Apache-2.0 |
 | crate | sha1 | 0.10.7 | MIT OR Apache-2.0 |
