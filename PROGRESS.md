@@ -331,3 +331,12 @@ Done when every V1 step of S1 to S3 passes on web and both phones on a fresh ins
 | PhoneCalendar: calendar day | Done (2026-12-04) on both phones: timeline with Now, kinds, week strip, Join, New event | ortus-ios 01b4c84; ortus-android 5f7f1e0 | iOS and Android UI tests |
 | PhoneSearch: search | Done (2026-12-04) on both phones: kind chips, groups, highlights, recent searches | ortus-ios 938044c; ortus-android 5f7f1e0 | iOS and Android UI tests |
 | NU-final: every board's screenshot, axe, eight languages, timing, demo and phone builds | Done except Play internal (owner: upload key and service account, OWNER-NEEDED 2026-11-21). 2026-12-04: ci/check.sh "all checks passed" (with the test directory; load within budget; axe and the eight languages in every app's e2e); new check that no screen loads in a loop (stories, both phones' CI), which found typing presence floods (docs 0b9dd0e) and the iPhone document from Drive reopening itself (ios 86a36c7); demo on a5547c6; TestFlight build of ortus-ios 3f64f22 uploaded (release run 47342791515) | ortus a5547c6, docs 0b9dd0e, ios 86a36c7..4aa03bc, android 6a1bcef..dcdcd84 | program CI 47342592746 |
+
+## Maintenance (2026-12-08)
+
+| Item | Status | Commits | Proof |
+| --- | --- | --- | --- |
+| serde_json 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650) in every lock file, the phones' end-to-end library licence lists included | Done | ortus 1ceb21f; each app's lock commit; ortus-ios 872e6a5, ortus-android b04a4d5 | cargo deny green everywhere |
+| Every app tests against core ac712d9 (SQLite: a transaction start dropped half-way no longer leaves BEGIN open); the program, both phones, the chart and the website pinned to ortus 7267d06 | Done | mail a13a980, calendar d1396d0, drive 0229d56, docs 2243ae8, chat 11bbe90, calls 279d262, tasks 6f49b24; ortus 7267d06; ios 7911440, android 25159bc; deploy cb05525; website 535d080 | program CI 47949047373 (both shapes, coverage --strict 24 of 24); demo on 7267d06 |
+| Tasks board test counted "yesterday" in the machine's time zone while the browser runs in UTC: red between local and UTC midnight; it now counts in UTC | Done | ortus-tasks 6f49b24 | board.spec.ts |
+| Flakes seen once and not reproduced: calendar "a new event … More" (CI 47930505343, green on re-run and in every local run), docs "a comment on a passage" and chat "two people talk…" in a first local run under build load | Noted | | Watch: a second failure of any of them gets a root-cause fix |
