@@ -291,7 +291,16 @@ story("Story 2", () => {
       // The hourly point may not have come yet on a fresh installation.
       const take = restore.getByRole("button", { name: "Take one now" });
       if (await take.isVisible()) await take.click();
-      await expect(restore.getByText("Hourly for 48 hours · daily for 30 days · weekly for a year")).toBeVisible();
+      // The worker may already be taking the first point ("try again in a
+      // while"): the screen shows it once it is there.
+      const schedule = restore.getByText("Hourly for 48 hours · daily for 30 days · weekly for a year");
+      await expect(async () => {
+        if (!(await schedule.isVisible())) {
+          await page.reload();
+          await expect(screen.getByRole("heading", { level: 1 })).toHaveText("Backup & restore");
+        }
+        await expect(schedule).toBeVisible({ timeout: 2_000 });
+      }).toPass({ timeout: 60_000 });
       // The restore test: the newest point restored whole and checked.
       await restore.getByRole("button", { name: "Test a restore now" }).click();
       await expect(restore.getByText(/^Last restore test: .* · full site recovery in /)).toBeVisible({ timeout: 120_000 });
